@@ -19,7 +19,7 @@ export function Certifications() {
         </header>
 
         {/* Certifications Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '20px', padding: '0 24px 48px' }}>
+        <div className="certs-grid">
           {certifications.map((cert, index) => (
             <div
               key={cert.title}
@@ -98,12 +98,12 @@ export function Certifications() {
         </div>
 
         {/* Business Exposure & Leadership Grid */}
-        <div style={{ padding: '0 24px 64px' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '24px' }}>
+        <div className="exposure-grid">
             {/* Family Business Practical Exposure */}
             {businessExposure.map((item) => (
               <div
                 key={item.organization}
+                className="exposure-card"
                 style={{
                   background: 'rgba(255, 76, 36, 0.03)',
                   border: '1px solid rgba(255, 76, 36, 0.2)',
@@ -139,6 +139,7 @@ export function Certifications() {
 
             {/* Leadership & Extracurriculars */}
             <div
+              className="exposure-card"
               style={{
                 background: 'rgba(255, 255, 255, 0.03)',
                 border: '1px solid rgba(255, 255, 255, 0.08)',
@@ -175,7 +176,6 @@ export function Certifications() {
                 ))}
               </div>
             </div>
-          </div>
         </div>
       </section>
 

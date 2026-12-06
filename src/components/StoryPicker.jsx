@@ -20,7 +20,7 @@ export function StoryPicker() {
   }, [stories.length]);
 
   return (
-    <section className="rf-picker" id="about-story" aria-label="About Story" style={{ height: '220vh' }}>
+    <section className="rf-picker" id="about-story" aria-label="About Story">
       <div className="rf-pin">
         <span className="rf-mono rf-tag">[ ABOUT ] · PERSPECTIVE</span>
 
@@ -31,8 +31,10 @@ export function StoryPicker() {
             onClick={() => setActiveIndex(idx)}
             style={{ cursor: 'pointer' }}
           >
-            <span className="rf-pick-n">{story.number}</span>
-            <h2>{story.title}</h2>
+            <div className="rf-pick-head">
+              <span className="rf-pick-n">{story.number}</span>
+              <h2>{story.title}</h2>
+            </div>
             <hr />
             <p className="rf-mono">{story.text}</p>
           </div>

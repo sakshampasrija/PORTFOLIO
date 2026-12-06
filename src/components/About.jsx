@@ -14,25 +14,31 @@ export function About() {
       </div>
 
       <div className="ab-grid">
-        <figure className="ab-photo" style={{ opacity: 1, transform: 'translateY(0)' }}>
-          <img
-            alt={`Portrait of ${personal.name}`}
-            width="1000"
-            height="1333"
-            decoding="async"
-            src="/saksham.jpg"
-            style={{ transform: 'scale(1.08)' }}
-          />
-          <span className="ab-live rf-mono">
-            <i aria-hidden="true" /> OPEN TO ROLES
-          </span>
-          <figcaption className="ab-cap rf-mono">
-            <b>{personal.name.toUpperCase()}</b>
-            <span>
-              <MapPin size={12} aria-hidden="true" /> KARNAL, IN
+        <div className="ab-photo-wrap">
+          <div className="ab-photo-glow" aria-hidden="true" />
+          <figure className="ab-photo" style={{ opacity: 1, transform: 'translateY(0)' }}>
+            <img
+              alt={personal.name}
+              width="1000"
+              height="1333"
+              loading="lazy"
+              decoding="async"
+              src="/assets/saksham.jpg"
+              className="ab-photo-img"
+            />
+            <span className="ab-photo-tint" aria-hidden="true" />
+            <span className="ab-photo-grad" aria-hidden="true" />
+            <span className="ab-live rf-mono">
+              <i aria-hidden="true" /> OPEN TO ROLES
             </span>
-          </figcaption>
-        </figure>
+            <figcaption className="ab-cap rf-mono">
+              <b>{personal.name.toUpperCase()}</b>
+              <span>
+                <MapPin size={12} aria-hidden="true" /> KARNAL, IN
+              </span>
+            </figcaption>
+          </figure>
+        </div>
 
         <div className="ab-body">
           <p className="rf-mono ab-kicker" style={{ opacity: 1, transform: 'translateY(0)' }}>

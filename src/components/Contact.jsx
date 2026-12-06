@@ -45,14 +45,14 @@ export function Contact() {
         OPEN A CONVERSATION · LET'S COLLABORATE
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '48px', alignItems: 'start' }}>
+      <div className="contact-grid">
         {/* Left Column: Direct Inquiries */}
         <div>
           <h2 style={{ fontSize: 'clamp(36px, 6vw, 64px)', fontWeight: '400', lineHeight: '1.08', marginBottom: '24px', fontFamily: "'Instrument Serif', serif" }}>
             Have an ambitious idea? <em style={{ fontStyle: 'italic', color: '#ff4c24' }}>Let's build.</em>
           </h2>
 
-          <p style={{ color: '#aaa', fontSize: '16px', lineHeight: '1.6', marginBottom: '36px', maxWidth: '480px' }}>
+          <p className="contact-lead-text" style={{ color: '#aaa', fontSize: '16px', lineHeight: '1.6', marginBottom: '36px', maxWidth: '480px' }}>
             Have a project, a business challenge, or an internship opportunity to explore? I'd love to connect and discuss how AI and automation can deliver real-world business value.
           </p>
 
@@ -60,10 +60,12 @@ export function Contact() {
             {/* Direct Email Box */}
             <div
               onClick={handleCopyEmail}
+              className="contact-card"
               style={{
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
+                gap: '12px',
                 padding: '16px 20px',
                 background: 'rgba(255, 255, 255, 0.04)',
                 border: '1px solid rgba(255, 255, 255, 0.1)',
@@ -73,18 +75,18 @@ export function Contact() {
               }}
               title="Click to copy email address"
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <Mail size={18} color="#ff4c24" />
-                <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
+                <Mail size={18} color="#ff4c24" style={{ flexShrink: 0 }} />
+                <div style={{ minWidth: 0 }}>
                   <div className="rf-mono" style={{ fontSize: '11px', color: '#888' }}>
                     DIRECT INBOX // CLICK TO COPY
                   </div>
-                  <div style={{ fontSize: '15px', fontWeight: '500', color: 'var(--text, #fff)' }}>
+                  <div style={{ fontSize: '15px', fontWeight: '500', color: 'var(--text, #fff)', overflowWrap: 'anywhere' }}>
                     {personal.email}
                   </div>
                 </div>
               </div>
-              <div className="rf-mono" style={{ fontSize: '12px', color: copiedEmail ? '#2af598' : '#888', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <div className="rf-mono" style={{ fontSize: '12px', color: copiedEmail ? '#2af598' : '#888', display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
                 {copiedEmail ? <Check size={14} /> : <Copy size={14} />}
                 <span>{copiedEmail ? 'COPIED!' : 'COPY'}</span>
               </div>
@@ -93,10 +95,12 @@ export function Contact() {
             {/* Direct Phone / WhatsApp Box */}
             <div
               onClick={handleCopyPhone}
+              className="contact-card"
               style={{
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
+                gap: '12px',
                 padding: '16px 20px',
                 background: 'rgba(255, 255, 255, 0.04)',
                 border: '1px solid rgba(255, 255, 255, 0.1)',
@@ -106,9 +110,9 @@ export function Contact() {
               }}
               title="Click to copy phone number"
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <Phone size={18} color="#2af598" />
-                <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
+                <Phone size={18} color="#2af598" style={{ flexShrink: 0 }} />
+                <div style={{ minWidth: 0 }}>
                   <div className="rf-mono" style={{ fontSize: '11px', color: '#888' }}>
                     CALL / WHATSAPP // CLICK TO COPY
                   </div>
@@ -117,14 +121,14 @@ export function Contact() {
                   </div>
                 </div>
               </div>
-              <div className="rf-mono" style={{ fontSize: '12px', color: copiedPhone ? '#2af598' : '#888', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <div className="rf-mono" style={{ fontSize: '12px', color: copiedPhone ? '#2af598' : '#888', display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
                 {copiedPhone ? <Check size={14} /> : <Copy size={14} />}
                 <span>{copiedPhone ? 'COPIED!' : 'COPY'}</span>
               </div>
             </div>
           </div>
 
-          <div style={{ display: 'flex', gap: '16px' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px' }}>
             <a
               href={personal.linkedin}
               target="_blank"
@@ -150,11 +154,12 @@ export function Contact() {
 
         {/* Right Column: Interactive Note Form */}
         <div
+          className="contact-form-card"
           style={{
             background: 'rgba(255, 255, 255, 0.02)',
             border: '1px solid rgba(255, 255, 255, 0.08)',
             borderRadius: '14px',
-            padding: '32px'
+            padding: 'clamp(20px, 4vw, 32px)'
           }}
         >
           <div className="rf-mono" style={{ fontSize: '12px', color: '#888', marginBottom: '20px' }}>

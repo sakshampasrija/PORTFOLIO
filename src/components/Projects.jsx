@@ -69,7 +69,7 @@ export function Projects({ onSelectProject }) {
                 <span className="rf-row-i">{`0${idx + 1}`}</span>
                 <span
                   className="rf-row-t"
-                  style={{ fontSize: 'max(20px, min(4.8vw, 48px))' }}
+                  style={{ fontSize: 'clamp(19px, 3vw, 34px)' }}
                 >
                   {project.title}
                 </span>
